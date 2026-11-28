@@ -22,7 +22,10 @@ COPY --chown=0:0 entrypoint.sh /entrypoint.sh
 COPY --chown=0:0 sidecar-app /usr/local/bin/sidecar-app
 COPY --chown=0:0 --chmod=644 pod-template.yaml /etc/kubedock/pod-template.yaml
 
+# COPY --chmod=644 also gave the /etc/kubedock it created mode 644: without x
+# the user cannot reach the template (kubedock: "permission denied").
 RUN chmod +x /entrypoint.sh /usr/local/bin/sidecar-app && \
+    chmod 755 /etc/kubedock && \
     useradd -u 1234 -G root -d /home/user --shell /bin/bash -m user && \
     chown -R 1234:0 /home/user && chmod -R g=u /home/user
 
