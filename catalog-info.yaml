@@ -19,5 +19,5 @@ metadata:
 spec:
   type: service
   lifecycle: production
-  owner: WeeboDev
+  owner: weebo
   system: infra
