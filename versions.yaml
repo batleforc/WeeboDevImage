@@ -10,6 +10,9 @@ min:
   batlehub_cli: v1.10.0
   starship: v1.27.0
   chezmoi: v2.74.1
+  # apt packages from https://apt.mlab.sh (manual bump)
+  inkdex: 1.0.0
+  inkdex_vuln: 1.0.0
   # oh-my-zsh has no releases: pinned to a master commit
   ohmyzsh: c0140703a53eb0d22be44f7bac318d0baacc927c
   zsh_autosuggestions: v0.7.1

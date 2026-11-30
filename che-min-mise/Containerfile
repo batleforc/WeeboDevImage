@@ -118,6 +118,25 @@ RUN tmpdir="$(mktemp -d)" && cd "${tmpdir}" && \
     cd / && rm -rf "${tmpdir}" && \
     chown -R 1234:0 /home/tooling && chmod -R g=u /home/tooling
 
+ENV INKDEX_VERSION="1.0.0"
+ENV INKDEX_VULN_VERSION="1.0.0"
+
+# inkdex (local code index) + inkdex-vuln from the mlab apt repository.
+# The signing key is checked against the fingerprint the install docs publish;
+# the source is dropped afterwards so a later apt-get update (here or in an
+# image built on this one) does not depend on apt.mlab.sh.
+RUN export GNUPGHOME="$(mktemp -d)" && \
+    install -m 0755 -d /etc/apt/keyrings && \
+    curl -fsSL https://apt.mlab.sh/mlab.asc -o /etc/apt/keyrings/mlab.asc && \
+    gpg --show-keys --with-colons /etc/apt/keyrings/mlab.asc | grep -q '^fpr:::::::::717894BCC0E057E4F9BBF3CAC0E287DD9609A065:$' && \
+    printf 'Types: deb\nURIs: https://apt.mlab.sh\nSuites: stable\nComponents: main\nArchitectures: amd64\nSigned-By: /etc/apt/keyrings/mlab.asc\n' > /etc/apt/sources.list.d/mlab.sources && \
+    DEBIAN_FRONTEND=noninteractive apt-get update && \
+    apt-get install -y --no-install-recommends inkdex=${INKDEX_VERSION} inkdex-vuln=${INKDEX_VULN_VERSION} && \
+    inkdex completions bash > /etc/bash_completion.d/inkdex && \
+    echo 'source /etc/bash_completion.d/inkdex' >> ${GLOBALS_BASHRC} && \
+    inkdex completions zsh > /usr/local/share/zsh/site-functions/_inkdex && \
+    rm -rf /etc/apt/sources.list.d/mlab.sources /etc/apt/keyrings/mlab.asc /var/lib/apt/lists/* "${GNUPGHOME}"
+
 # oh-my-zsh for USER_SHELL=zsh, in its own layer: it is pinned to a master
 # commit and moves far more often than the tools above.
 # Fetched by commit id so git checks the content; .git is dropped afterwards.
