@@ -14,7 +14,7 @@ min:
   inkdex: 1.0.0
   inkdex_vuln: 1.0.0
   # oh-my-zsh has no releases: pinned to a master commit
-  ohmyzsh: f8277e5043302a15094bedffcaca48e497fbcbac
+  ohmyzsh: 8ba0ed4edeee39d4a00796279362a131056ad809
   zsh_autosuggestions: v0.7.1
   zsh_syntax_highlighting: 0.8.0
 
