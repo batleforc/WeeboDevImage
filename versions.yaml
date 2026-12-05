@@ -5,16 +5,16 @@ base:
   ubuntu_registry: "" # optional: e.g. harbor.example.com/dockerhub-proxy
 
 min:
-  kubectl: v1.37.2
+  kubectl: v1.37.3
   firacode: v3.5.1
-  batlehub_cli: v1.10.0
+  batlehub_cli: v1.11.0
   starship: v1.27.0
-  chezmoi: v2.74.1
+  chezmoi: v2.74.2
   # apt packages from https://apt.mlab.sh (manual bump)
   inkdex: 1.0.0
   inkdex_vuln: 1.0.0
   # oh-my-zsh has no releases: pinned to a master commit
-  ohmyzsh: c0140703a53eb0d22be44f7bac318d0baacc927c
+  ohmyzsh: 2dee1cb94f5221de0bc13f4f3fa3680d58207f9e
   zsh_autosuggestions: v0.7.1
   zsh_syntax_highlighting: 0.8.0
 
