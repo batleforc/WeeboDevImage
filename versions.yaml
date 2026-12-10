@@ -9,7 +9,7 @@ min:
   firacode: v3.5.1
   batlehub_cli: v1.11.0
   starship: v1.28.0
-  chezmoi: v2.74.2
+  chezmoi: v2.75.0
   # apt packages from https://apt.mlab.sh (manual bump)
   inkdex: 1.0.0
   inkdex_vuln: 1.0.0
