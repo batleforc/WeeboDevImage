@@ -5,7 +5,7 @@ base:
   ubuntu_registry: "" # optional: e.g. harbor.example.com/dockerhub-proxy
 
 min:
-  kubectl: v1.37.3
+  kubectl: v1.37.4
   firacode: v3.5.1
   batlehub_cli: v1.11.0
   starship: v1.28.0
