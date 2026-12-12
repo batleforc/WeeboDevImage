@@ -27,10 +27,10 @@ browser:
 
 # kubedock version intentionally lives in base_tools (used by che-kubedock)
 sidecar:
-  mailpit: v1.34.0
+  mailpit: v1.35.0
   rustfs: 1.0.0-rc.6
-  lgtm: 0.41.1
+  lgtm: 0.43.0
   # cmdline-tools build id from https://developer.android.com/studio#command-line-tools-only (manual bump)
   android_cmdline_tools: "15859902"
   android_api: "35"
-  appium: 4.0.0
+  appium: 4.1.0
