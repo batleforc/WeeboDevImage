@@ -23,7 +23,7 @@ base_tools:
   mise: v2026.11.12
 
 browser:
-  chrome: 159.0.8154.59
+  chrome: 159.0.8154.107
 
 # kubedock version intentionally lives in base_tools (used by che-kubedock)
 sidecar:
