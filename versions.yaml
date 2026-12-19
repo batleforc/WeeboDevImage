@@ -29,7 +29,7 @@ browser:
 sidecar:
   mailpit: v1.35.1
   rustfs: 1.1.0-preview.2
-  lgtm: 0.43.0
+  lgtm: 0.44.0
   # cmdline-tools build id from https://developer.android.com/studio#command-line-tools-only (manual bump)
   android_cmdline_tools: "15859902"
   android_api: "35"
