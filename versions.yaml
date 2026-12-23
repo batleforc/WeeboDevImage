@@ -19,7 +19,7 @@ min:
   zsh_syntax_highlighting: 0.8.0
 
 base_tools:
-  kubedock: 0.23.0
+  kubedock: 0.24.0
   mise: v2026.12.15
 
 browser:
