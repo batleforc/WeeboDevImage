@@ -20,7 +20,7 @@ min:
 
 base_tools:
   kubedock: 0.24.0
-  mise: v2026.12.15
+  mise: v2026.12.16
 
 browser:
   chrome: 158.0.8127.36
